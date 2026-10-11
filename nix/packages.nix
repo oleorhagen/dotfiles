@@ -148,8 +148,8 @@
     #
     # Languages
     #
-    python313
-    python313Packages.pwntools
+    # python313
+    # python313Packages.pwntools
     pwntools
 
     # Rust
@@ -177,7 +177,7 @@
     pipenv
 
     # For formatting SQL files
-    python312Packages.sqlfmt
+    # python312Packages.sqlfmt
     sqlfluff
 
     # Golang
@@ -280,6 +280,12 @@
 
     # Bash bby
     bash
+
+    # Wireguard
+    wireguard-tools
+
+    # Serial tools
+    minicom
 
     # Configuration management (built from source, see ~/projects/cfe-build-nixos)
     (pkgs.callPackage /home/oleorhagen/projects/cfe-build-nixos/nix/cfengine.nix { })
