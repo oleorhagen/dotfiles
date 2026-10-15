@@ -286,6 +286,7 @@
 
     # Serial tools
     minicom
+    picocom
 
     # Configuration management (built from source, see ~/projects/cfe-build-nixos)
     (pkgs.callPackage /home/oleorhagen/projects/cfe-build-nixos/nix/cfengine.nix { })
