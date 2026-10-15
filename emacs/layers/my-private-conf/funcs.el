@@ -64,3 +64,46 @@
 (defun my-split-line-on-spaces (begin end)
   (interactive "r")
   (replace-regexp "\\([^ ]+\\) " "\\1\n" nil begin end))
+
+
+(defvar my/cfengine-command
+  (expand-file-name "~/private/projects/orhagen-web-cfengine-policy-cfbs/.venv/bin/cfengine")
+  "The cfengine CLI, for `cfengine format'.")
+
+(defun my/cfengine-format-buffer ()
+  "Format the current buffer with `cfengine format'."
+  (interactive)
+  (let ((out (generate-new-buffer " *cfengine-format*"))
+        (err (make-temp-file "cfengine-format")))
+    (unwind-protect
+        (if (zerop (call-process-region (point-min) (point-max) my/cfengine-command
+                                        nil (list out err) nil "format" "-"))
+            ;; Keeps point, marks and undo history, unlike erasing and inserting
+            (replace-buffer-contents out)
+          (message "cfengine format failed: %s"
+                   (with-temp-buffer (insert-file-contents err) (string-trim (buffer-string)))))
+      (kill-buffer out)
+      (delete-file err))))
+
+;; SPC m = in policy files, and format on save
+(spacemacs/declare-prefix-for-mode 'cfengine3-mode "m=" "formatting")
+(spacemacs/set-leader-keys-for-major-mode
+  'cfengine3-mode
+  "m==" #'my/cfengine-format-buffer)
+
+;; (add-hook 'cfengine3-mode-hook
+;;           (lambda () (add-hook 'before-save-hook #'my/cfengine-format-buffer nil t)))
+
+(with-eval-after-load 'flycheck
+  (flycheck-define-checker cfengine-lint
+    "A CFEngine policy checker using `cfengine lint'."
+    :command ("cfengine" "lint" source-inplace)
+    :error-patterns
+    ((error line-start "Error: " (message) " at " (file-name) ":" line ":" column line-end))
+    :modes (cfengine-mode cfengine3-mode))
+  ;; Run our cfengine CLI rather than one on PATH
+  (setq flycheck-cfengine-lint-executable my/cfengine-command)
+  (add-to-list 'flycheck-checkers 'cfengine-lint)
+  ;; The built-in checker (cf-promises): every file triggers its NixOS
+  ;; warning, and files with inputs can't be checked outside the built policy
+  (add-to-list 'flycheck-disabled-checkers 'cfengine))
