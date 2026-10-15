@@ -1,10 +1,11 @@
 [user]
 	email = ole@orhagen.no
 	name = Ole P. Orhagen
+	signingkey = 0x399DBE0F4D4B02EB
 	# signingkey = 399DBE0F4D4B02EB
 
 [commit]
-	gpgsign = false
+	gpgsign = true
 	template = ~/.files/git-commit-template.txt
 
 # TODO - https://git-scm.com/docs/git-config#_includes
