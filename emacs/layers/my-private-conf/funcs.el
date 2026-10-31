@@ -85,12 +85,7 @@
       (kill-buffer out)
       (delete-file err))))
 
-;; SPC m = in policy files, and format on save
-(spacemacs/declare-prefix-for-mode 'cfengine3-mode "m=" "formatting")
-(spacemacs/set-leader-keys-for-major-mode
-  'cfengine3-mode
-  "m==" #'my/cfengine-format-buffer)
-
+;; Format on save
 ;; (add-hook 'cfengine3-mode-hook
 ;;           (lambda () (add-hook 'before-save-hook #'my/cfengine-format-buffer nil t)))
 

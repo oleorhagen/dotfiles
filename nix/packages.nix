@@ -39,7 +39,7 @@
     # Language server for the Nix layer
     nixd # https://github.com/nix-community/nixd
     # Prettify nix code
-    nixfmt-rfc-style
+    nixfmt
     # Prettify html and js
 
     # docker
@@ -74,7 +74,7 @@
 
     # Graphics
     inkscape
-    openscad
+    openscad-unstable
     freecad
 
     # GTK conf
@@ -142,8 +142,8 @@
 
     gnucash # Accounting software
 
-    # Minio
-    minio-client
+    # S3/MinIO client (minio-client was abandoned upstream)
+    rclone
 
     #
     # Languages
@@ -287,6 +287,9 @@
     # Serial tools
     minicom
     picocom
+
+    # 3D-printing
+    prusa-slicer
 
     # Configuration management (built from source, see ~/projects/cfe-build-nixos)
     (pkgs.callPackage /home/oleorhagen/projects/cfe-build-nixos/nix/cfengine.nix { })

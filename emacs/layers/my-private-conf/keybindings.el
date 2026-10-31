@@ -29,6 +29,12 @@
   "ee" 'eval-last-sexp
   "eb" 'eval-buffer)
 
+;; SPC m = in CFEngine policy files
+(spacemacs/declare-prefix-for-mode 'cfengine3-mode "m=" "formatting")
+(spacemacs/set-leader-keys-for-major-mode
+  'cfengine3-mode
+  "==" #'my/cfengine-format-buffer)
+
 ;; (add-hook 'edebug-mode ()
 ;;           (define-key evil-motion-state-local-map (kbd "n") 'Info-next)
 ;;           (define-key evil-motion-state-local-map (kbd "H") 'Info-prev)
