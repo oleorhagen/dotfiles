@@ -1,0 +1,13 @@
+[Unit]
+Description=Sync Gmail with mbsync and index with notmuch
+After=network-online.target
+
+[Service]
+Type=oneshot
+# NixOS user services get a minimal PATH; pass needs gpg on it.
+Environment=PATH=/run/current-system/sw/bin:/etc/profiles/per-user/%u/bin
+ExecStart=/run/current-system/sw/bin/mbsync -a
+ExecStartPost=/run/current-system/sw/bin/notmuch new
+# Tell the waybar mail module to refresh (ignore failure if waybar isn't running).
+ExecStartPost=-/run/current-system/sw/bin/pkill -RTMIN+8 waybar
+TimeoutStartSec=30min
