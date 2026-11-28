@@ -260,6 +260,7 @@ This function should only modify configuration layer settings."
                                       ;; Add in-buffer code coverage visualisation
                                       ;; ;; (coverage :location (recipe :fetcher github :repo "google/coverage"))
                                       ;;; Snippets for react when developing UI's
+                                      (scad-mode)
                                       (react-snippets)
                                       (catppuccin-theme)
                                       ;; (go-impl :location

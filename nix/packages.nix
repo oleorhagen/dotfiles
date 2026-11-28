@@ -75,6 +75,7 @@
     # Graphics
     inkscape
     openscad-unstable
+    openscad-lsp
     freecad
 
     # GTK conf
