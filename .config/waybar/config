@@ -15,6 +15,7 @@
     ],
     "modules-center": ["sway/workspaces", "sway/window"],
     "modules-right": [
+    "custom/mail",
     "custom/displays",
     "custom/hackeriet",
     "custom/vpn",
@@ -153,6 +154,23 @@
 
     "custom/logo": {
         "format": ""
+  },
+
+  // Unread count from notmuch. Click: open neomutt. Right-click: sync mail.
+  // Refresh immediately with `pkill -RTMIN+8 waybar`.
+  "custom/mail": {
+      "format": "{icon} {}",
+      "format-icons": {
+          "unread": "󰇮",
+          "read": "󰇯",
+          "error": "󰇮"
+      },
+      "exec": "$HOME/.files/scripts/waybar-mail",
+      "return-type": "json",
+      "interval": 30,
+      "signal": 8,
+      "on-click": "alacritty -e neomutt; pkill -RTMIN+8 waybar",
+      "on-click-right": "systemctl --user start mail-sync.service"
   },
 
  // "custom/emailicon": {

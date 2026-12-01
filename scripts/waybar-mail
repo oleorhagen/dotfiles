@@ -1,0 +1,29 @@
+#! /usr/bin/env bash
+#
+# Waybar module: unread mail count from notmuch, with the latest unread
+# messages in the tooltip.
+
+QUERY='tag:unread and tag:inbox'
+
+COUNT="$(notmuch count "${QUERY}" 2>/dev/null)"
+if test -z "${COUNT}"; then
+   echo '{"text":"?","alt":"error","class":"error","tooltip":"notmuch failed"}'
+   exit 0
+fi
+
+if test "${COUNT}" -eq 0; then
+   echo '{"text":"0","alt":"read","class":"read","tooltip":"No unread mail"}'
+   exit 0
+fi
+
+notmuch search --format=json --sort=newest-first --limit=10 "${QUERY}" \
+   | jq --compact-output --arg count "${COUNT}" '
+      def esc: gsub("&"; "&amp;") | gsub("<"; "&lt;") | gsub(">"; "&gt;");
+      {
+         text: $count,
+         alt: "unread",
+         class: "unread",
+         tooltip: ("<b>\($count) unread</b>\n" +
+            (map("\(.date_relative)  <b>\(.authors | split("|")[0] | esc)</b>  \(.subject | esc)")
+             | join("\n")))
+      }'
