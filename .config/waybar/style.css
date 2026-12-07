@@ -49,6 +49,7 @@ window#waybar.hidden {
 #pulseaudio,
 #backlight,
 #custom-icon-cube,
+#custom-mail,
 #custom-displays,
 #custom-hackeriet,
 #custom-vpn,
@@ -70,6 +71,7 @@ window#waybar.hidden {
 }
 
 #custom-logo:hover,
+#custom-mail:hover,
 #pulseaudio:hover,
 #backlight:hover,
 #network:hover,
@@ -267,6 +269,22 @@ window#waybar.hidden {
   color: @bg;
   background-color: @fg-dim;
   font-weight: 700;
+}
+
+/* ---------------------------------------------------------------- *
+ * Mail
+ * ---------------------------------------------------------------- */
+
+#custom-mail.unread {
+  color: @warn;
+}
+
+#custom-mail.read {
+  color: @fg-dim;
+}
+
+#custom-mail.error {
+  color: @crit;
 }
 
 /* ---------------------------------------------------------------- *

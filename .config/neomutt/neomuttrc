@@ -20,6 +20,7 @@ virtual-mailboxes \
   "Inbox"   "notmuch:///home/oleorhagen/Mail?query=tag:inbox" \
   "Unread"  "notmuch:///home/oleorhagen/Mail?query=tag:unread" \
   "Sent"    "notmuch:///home/oleorhagen/Mail?query=tag:sent" \
+  "Alerts"  "notmuch:///home/oleorhagen/Mail?query=tag:alert" \
   "All"     "notmuch:///home/oleorhagen/Mail?query=*"
 
 bind index,pager \Cf vfolder-from-query
