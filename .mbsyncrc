@@ -41,8 +41,17 @@ Create Both
 Expunge Both
 SyncState *
 
+# Gmail label set by gmailctl (Alertmanager -> olepo89+alert@gmail.com)
+Channel gmail-alerts
+Far :gmail-remote:"monitoring/alerts"
+Near :gmail-local:Alerts
+Create Both
+Expunge Both
+SyncState *
+
 Group gmail
 Channel gmail-inbox
 Channel gmail-sent
 Channel gmail-drafts
 Channel gmail-trash
+Channel gmail-alerts

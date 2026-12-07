@@ -75,6 +75,9 @@
     (sqlfmt-mode
      :excluded t)
 
+    ;; Generic formatter-definer, used for yamlfmt below
+    reformatter
+
     (sqlformat
      :init
      ;; (setq sqlformat-command 'pgformatter)
@@ -164,6 +167,26 @@ Each entry is either:
     (spacemacs/set-leader-keys-for-major-mode 'sql-mode
       "=r" 'sqlformat-region
       "==" 'sqlformat-buffer)))
+
+;; YAML formatting through yamlfmt (installed via nix)
+;;   SPC m = =  format buffer,  SPC m = r  format region
+;;   M-x yamlfmt-on-save-mode   toggle format-on-save in the current buffer
+(defun my-private-conf/init-reformatter ()
+  (use-package reformatter
+    :defer t
+    :init
+    (with-eval-after-load 'yaml-mode
+      (require 'reformatter)
+      (reformatter-define yamlfmt
+        :program "yamlfmt"
+        :args '("-")
+        :lighter " YamlFmt")
+      ;; k8s-mode derives from yaml-mode, but Spacemacs leader maps are per mode
+      (dolist (mode '(yaml-mode k8s-mode))
+        (spacemacs/declare-prefix-for-mode mode "m=" "formatting")
+        (spacemacs/set-leader-keys-for-major-mode mode
+          "==" #'yamlfmt-buffer
+          "=r" #'yamlfmt-region)))))
 
 ;;; TODO - Tagalign does not accept stdin input atm, only takes package
 ;; (defun my-private-conf/init-go-tagalign-fmt ()

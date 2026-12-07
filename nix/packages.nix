@@ -275,6 +275,7 @@
     msmtp
     neomutt
     notmuch
+    gmailctl # Gmail filters as code (Jsonnet) -> ~/.gmailctl
 
     # lsusb pretty
     cyme

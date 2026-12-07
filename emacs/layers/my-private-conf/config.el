@@ -76,6 +76,9 @@
           (lambda ()
             (indent-guide-mode)))
 
+(add-hook 'yaml-mode-hook
+          #'yamlfmt-on-save-mode)
+
 ;;; Add the ruff linter as next after lsp
 (add-hook 'python-mode-hook
           (lambda ()

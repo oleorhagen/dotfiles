@@ -67,7 +67,7 @@
 
 
 (defvar my/cfengine-command
-  (expand-file-name "~/private/projects/orhagen-web-cfengine-policy-cfbs/.venv/bin/cfengine")
+  (expand-file-name "~/private/projects/homelab/orhagen-web-cfengine-policy-cfbs/.venv/bin/cfengine")
   "The cfengine CLI, for `cfengine format'.")
 
 (defun my/cfengine-format-buffer ()
