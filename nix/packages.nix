@@ -26,7 +26,7 @@
     # Browsers
     # firefox is managed via `programs.firefox` in gui.nix (needed to wire up
     # PassFF's native messaging host correctly)
-    firefox-devedition
+
     google-chrome
 
     git
@@ -205,7 +205,7 @@
     clang
     clang-tools
     include-what-you-use
-    parallel-full # Parallelize cli operations
+    parallel-full # Parallelize cli oeerations
     moreutils # growing collection of unix tools no-one thought to write in the beginning
     tldr # Community managed manpages
     inetutils # common network programs

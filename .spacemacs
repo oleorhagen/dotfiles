@@ -275,7 +275,7 @@ This function should only modify configuration layer settings."
                                       ;;  :location
                                       ;;  (recipe
                                       ;;   :fetcher github
-                                      ;;   :repo "/stevemolitor/claude-code.el")
+                                      ;;   :repo "stevemolitor/claude-code.el")
                                       ;;  :config (claude-code-mode)
                                       ;;  :bind-keymap ("C-c c" . claude-code-command-map)
                                       ;;  :init
@@ -873,9 +873,6 @@ you should place your code here."
    ;; Make the process nice
    helm-make-niceness 20)
 
-  ;; No byte compilation
-  (setq-default no-byte-compile t)
-
   ;; C++ (Mender) State-machine alignment hack
   (defun align-statemachine-states (start end)
     "Align the states in the Mender client statemachine"
@@ -947,7 +944,7 @@ you should place your code here."
   ;; Org
   (with-eval-after-load 'org
     (setq org-todo-keywords '((sequence "TODO" "INPROGRESS" "PR" "ONHOLD" "|" "DONE")))
-    '(require 'ox-jira nil t))
+    (require 'ox-jira nil t))
 
   ;; lsp no ui on hover
   ;; (setq lsp-ui-doc-enable nil)
@@ -956,7 +953,7 @@ you should place your code here."
   (add-to-list 'auto-mode-alist '("\\.sage\\'" . python-mode))
 
   ;; Add Cisco genmake.def files to python mode
-  (add-to-list 'auto-mode-alist '("\\.def\\'" . python-mode))
+  (add-to-list 'auto-mode-alist '("/genmake\\.def\\'" . python-mode))
 
   (defun org-archive-done-tasks ()
     (interactive)
@@ -980,9 +977,6 @@ you should place your code here."
 
   ;;; Do not prompt for file deletion
   (setq spacemacs-keep-legacy-current-buffer-delete-bindings nil)
-
-  ;; Turn off mouse support. I don't use it
-  (setq-default mouse-support nil)
 
   ;; Disable animations
   (set-variable 'animation-speed 0)
